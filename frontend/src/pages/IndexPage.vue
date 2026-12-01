@@ -1,4 +1,3 @@
-cat << 'EOF' > frontend/src/pages/IndexPage.vue
 <template>
   <q-page padding>
     <div class="text-h4 q-mb-md">
@@ -36,7 +35,7 @@ cat << 'EOF' > frontend/src/pages/IndexPage.vue
       </q-card-section>
     </q-card>
 
-    <q-card>
+    <q-card class="q-mb-md">
       <q-card-section>
         <div class="text-h6">Docker Quick Reference</div>
         <q-list bordered separator class="q-mt-sm">
@@ -51,10 +50,38 @@ cat << 'EOF' > frontend/src/pages/IndexPage.vue
         </q-list>
       </q-card-section>
     </q-card>
+
+    <q-card>
+      <q-card-section>
+        <div class="text-h6">ข้อมูลจาก Express API</div>
+        <q-spinner v-if="loading" color="primary" size="2em" aria-label="กำลังโหลด" class="q-mt-sm" />
+        <q-banner v-else-if="apiError" class="bg-red-1 text-red-9 q-mt-sm" role="alert">
+          {{ apiError }}
+        </q-banner>
+        <q-list v-else-if="apiData" bordered separator class="q-mt-sm">
+          <q-item v-for="(item, key) in apiData" :key="key">
+            <q-item-section>
+              <q-item-label>{{ item.title }}</q-item-label>
+              <q-item-label caption>{{ item.detail }}</q-item-label>
+            </q-item-section>
+          </q-item>
+        </q-list>
+        <q-btn
+          class="q-mt-md"
+          color="primary"
+          label="โหลดข้อมูลใหม่"
+          :disable="loading"
+          @click="fetchData"
+        />
+      </q-card-section>
+    </q-card>
   </q-page>
 </template>
 
 <script setup>
+import { onMounted, ref } from 'vue'
+import axios from 'axios'
+
 const gitSteps = [
   { title: 'แก้โค้ด Quasar ใน src/', detail: 'เพิ่มหน้า / component ใหม่ เช่น IndexPage.vue' },
   { title: 'ตรวจสอบสถานะไฟล์', detail: 'ใช้คำสั่ง git status ดูว่าไฟล์ไหนเปลี่ยนแปลงบ้าง' },
@@ -77,5 +104,26 @@ const dockerCommands = [
   { command: 'docker stop my-quasar-frontend-container && docker rm my-quasar-frontend-container', description: 'สั่งหยุดการทำงานและลบ Container เป้าหมายออกจากระบบเพื่อคืนทรัพยากร' },
   { command: 'docker system prune -f', description: 'ลบ Container ที่หยุดทำงานแล้ว Network ที่ไม่ได้ใช้ และ Image ที่ไม่มี Tag เพื่อเคลียร์พื้นที่' },
 ]
+
+const apiData = ref(null)
+const loading = ref(false)
+const apiError = ref('')
+
+async function fetchData() {
+  loading.value = true
+  apiError.value = ''
+  try {
+    const { data } = await axios.get('/api/demo', { timeout: 5000 })
+    apiData.value = data
+  } catch {
+    apiError.value = 'โหลดข้อมูลจาก Express API ไม่สำเร็จ ลองกดโหลดข้อมูลใหม่'
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(fetchData)
 </script>
-EOF
+```[cite: 20, 26, 27]
+
+เซฟไฟล์แล้วรัน `npm --prefix frontend run dev` จากรากโปรเจกต์เพื่อทดสอบได้เลยครับ (อย่าลืมเปิด Express API ทิ้งไว้ด้วยนะครับ)[cite: 24, 27]

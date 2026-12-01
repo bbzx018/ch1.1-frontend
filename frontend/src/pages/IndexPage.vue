@@ -124,6 +124,3 @@ async function fetchData() {
 
 onMounted(fetchData)
 </script>
-```[cite: 20, 26, 27]
-
-เซฟไฟล์แล้วรัน `npm --prefix frontend run dev` จากรากโปรเจกต์เพื่อทดสอบได้เลยครับ (อย่าลืมเปิด Express API ทิ้งไว้ด้วยนะครับ)[cite: 24, 27]

@@ -21,7 +21,7 @@ app.get('/api/demo', async (_req, res, next) => {
       },
       docker: {
         title: 'Advanced Docker',
-        detail: 'ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose รหัสนักศึกษา: 6704101342',
+        detail: 'ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose รหัสนักศึกษา: 6704101367',
       },
     })
   } catch (error) {
